@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ADVERTISING | РЕКЛАМА</title>
+
+  <link rel="icon" href="https://i.postimg.cc/htQQdS85/IMG-3707.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Wallpoet&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --nfs-yellow: #f1c40f;
+      --bg-dark: #0c0d10;
+      --bg-panel: rgba(18, 20, 26, 0.92);
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --text-main: #f3f4f6;
+      --text-muted: #a1a7b3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(241, 196, 15, 0.12), transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(255, 68, 68, 0.08), transparent 45%);
+    }
+
+    .nfs-font {
+      font-family: 'Wallpoet', Arial, sans-serif;
+      letter-spacing: 1px;
+    }
+
+    /* Верхня панель */
+    .top-navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 6%;
+      background: rgba(10, 11, 15, 0.9);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+
+    .brand img {
+      height: 56px;
+      width: auto;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    a.portal-link {
+      color: var(--nfs-yellow);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.2s;
+    }
+
+    a.portal-link:hover {
+      color: #ffffff;
+    }
+
+    /* Основний контент */
+    .main-content {
+      flex: 1;
+      width: 100%;
+      max-width: 1020px;
+      margin: 36px auto;
+      padding: 0 20px;
+    }
+
+    .content-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 32px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    h1 {
+      color: var(--nfs-yellow);
+      text-transform: uppercase;
+      font-style: italic;
+      font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+      margin-bottom: 14px;
+    }
+
+    .lead {
+      font-size: 1.05rem;
+      color: #d6d9e0;
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+
+    .description-text {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    .btn-outline {
+      display: inline-block;
+      background: rgba(241, 196, 15, 0.1);
+      border: 1px solid var(--nfs-yellow);
+      color: var(--nfs-yellow);
+      padding: 10px 18px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      border-radius: 5px;
+      transition: 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: var(--nfs-yellow);
+      color: #000;
+    }
+
+    /* Заголовки секцій */
+    .section-heading {
+      color: #fff;
+      text-transform: uppercase;
+      font-style: italic;
+      font-size: 1.15rem;
+      margin-bottom: 16px;
+      border-left: 3px solid var(--nfs-yellow);
+      padding-left: 10px;
+    }
+
+    /* Картки можливостей */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .info-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 18px;
+    }
+
+    .info-card h3 {
+      color: var(--nfs-yellow);
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      font-style: italic;
+      margin-bottom: 8px;
+    }
+
+    .info-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    /* Секція Overview зі скриншотами */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 700px) {
+      .overview-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .shot-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .shot-card img {
+      width: 100%;
+      display: block;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .shot-caption {
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      font-style: italic;
+      color: var(--nfs-yellow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .shot-caption span {
+      color: var(--text-muted);
+      font-style: normal;
+      font-weight: normal;
+      font-size: 0.8rem;
+      text-transform: none;
+    }
+
+    /* Нижня панель */
+    .bottom-bar {
+      background: rgba(10, 11, 15, 0.95);
+      border-top: 1px solid var(--border-subtle);
+      padding: 14px 6%;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .highlight {
+      color: var(--nfs-yellow);
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<header class="top-navbar">
+  <a href="#top" class="brand">
+    <img src="https://i.postimg.cc/5thfNj9K/IMG-3666.png" alt="NFS Logo">
+  </a>
+
+  <nav class="nav-links">
+    <span class="highlight">
+      Link: <a href="https://davenport-ok.github.io/nfs-portal" target="_blank" rel="noopener noreferrer" class="portal-link">https://davenport-ok.github.io/nfs-portal</a> | Є питання? Пиши в Support!
+    </span>
+  </nav>
+</header>
+
+<main class="main-content" id="top">
+  <section class="content-box" id="about">
+    <h1 class="nfs-font" style="text-align: center; font-style: normal;">NEED FOR SPEED PORTAL</h1>
+
+    <p class="lead">
+      <strong>NFS Portal</strong> — це тематичний ігровий вебпортал виключно про <strong>Need for Speed: Most Wanted (2005)</strong>, який об'єднує обговорення гравців, профілі, таблиці рейтингів та спілкування в єдиному інтерфейсі.
+    </p>
+
+    <p class="description-text">
+      Проєкт створений для фанатів Most Wanted 2005 року: тут можна обговорювати проходження кар'єри та Blacklist, ділитися тактиками втечі від поліції, збирати тачки й налаштування, стежити за активністю учасників та вести власний профіль. Інтерфейс оформлений у контрастній темній гамі з фірмовими жовтими акцентами та швидкою навігацією.
+    </p>
+
+    <div class="cta-row">
+      <a href="#overview" class="btn-outline">Скриншоти інтерфейсу →</a>
+    </div>
+
+    <h2 class="section-heading" id="features">Що є на порталі</h2>
+    <div class="cards-grid">
+      <div class="info-card">
+        <h3>Форум</h3>
+        <p>Створення тем, обговорення гонок і Blacklist, розбір механік та поради від учасників спільноти по Most Wanted 2005.</p>
+      </div>
+      <div class="info-card">
+        <h3>Профіль та рейтинг</h3>
+        <p>Персональний профіль гравця, відображення статусу та рейтингова таблиця для порівняння результатів.</p>
+      </div>
+      <div class="info-card">
+        <h3>Месенджер та тікети</h3>
+        <p>Особисті повідомлення, сповіщення та вбудована система зворотного зв'язку всередині порталу.</p>
+      </div>
+    </div>
+
+    <h2 class="section-heading" id="overview">Overview — Огляд інтерфейсу</h2>
+    <div class="overview-grid">
+      <div class="shot-card" >
+        <img src="https://github.com/user-attachments/assets/69575517-861e-4009-b396-0e3a32118ba0" alt="Main">
+        <div class="shot-caption">Main <span>Головна сторінка та новини</span></div>
+      </div>
+
+      <div class="shot-card">
+        <img src="https://github.com/user-attachments/assets/c1cf6b55-d244-42c7-b2bb-7f7b66a8c4be" alt="Forum">
+        <div class="shot-caption">Forum <span>Форум для обговорень</span></div>
+      </div>
+
+      <div class="shot-card">
+        <img src="https://github.com/user-attachments/assets/64d4d83b-e89d-4cd8-8798-8075cb5279b2" alt="Leaderboard">
+        <div class="shot-caption">Leaderboard <span>Таблиця лідерів</span></div>
+      </div>
+
+      <div class="shot-card">
+        <img src="https://github.com/user-attachments/assets/744e4586-0094-4cb3-bc62-fd8bf9ae2138" alt="Profile">
+        <div class="shot-caption">Profile <span>Особистий профіль учасника</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="bottom-bar">
+  <div>
+    STATUS: <span class="highlight">ONLINE</span>
+  </div>
+</footer>
+
+</body>
+</html>
